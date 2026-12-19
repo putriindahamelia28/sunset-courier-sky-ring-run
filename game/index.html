@@ -4,20 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunset Courier — Sky Ring Run</title>
+<meta name="description" content="Pilot a mail biplane over a sunset archipelago and thread 12 gold sky rings before the clock runs out. Three routes, crosswinds, storm balloons and barrel rolls — plain Canvas 2D, no downloads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23ffd93d' stroke-width='14'/%3E%3C/svg%3E">
 <style>
-  html, body { margin: 0; padding: 0; background: #160a33; height: 100%; }
-  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-  #game { width: min(100vw, 177.78vh); height: auto; display: block; cursor: crosshair; touch-action: none; }
+  /* The page is only a stage: a deep dusk backdrop with the 16:9 game
+     canvas centred and letterboxed to whatever window it is given. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #160a33;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  #game {
+    display: block;
+    width: min(100vw, 177.78vh);
+    height: auto;
+    cursor: crosshair;
+    touch-action: none;
+  }
 </style>
 </head>
 <body>
 <canvas id="game" width="1280" height="720" role="img"
-  aria-label="Sunset Courier — Sky Ring Run: steer the courier plane with mouse or WASD through 12 gold rings before time runs out. Shift boosts, Space brakes, double-tap A or D barrel-rolls, P pauses, M mutes, T returns to the title.">
+  aria-label="Sunset Courier — Sky Ring Run: steer the courier plane with mouse or WASD through 12 gold rings before time runs out. The HUD shows speed, heading and altitude. Shift boosts, Space brakes, double-tap A or D barrel-rolls, P pauses, M mutes, T returns to the title.">
   Sunset Courier — Sky Ring Run needs a browser with Canvas 2D enabled.
   Steer with mouse or WASD through 12 gold rings before time runs out;
   Shift boosts, Space brakes, P pauses, M mutes.
 </canvas>
+<!-- Plain scripts in dependency order: namespace and maths first, then
+     route data and state, sound, rules, renderers, input, and boot.
+     No modules, no bundler, no network — the folder runs as-is. -->
 <script src="js/seeded-rng.js"></script>
 <script src="js/course-data.js"></script>
 <script src="js/flight-state.js"></script>
